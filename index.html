@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acme Nexus | Enterprise Solutions</title>
+    <style>
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- Global Layout Utilities --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: #202124;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: #1a73e8;
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #1a73e8;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #0d47a1;
+            transform: translateY(-2px);
+        }
+
+        /* --- Single-Page App View Control --- */
+        .page-view {
+            display: none; /* Hidden by default */
+            flex: 1;
+        }
+
+        .page-view.active-page {
+            display: block; /* Shown only when active */
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: #ffffff;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a73e8;
+            cursor: pointer;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            color: #5f6368;
+            text-decoration: none;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover, nav ul li a.active-link {
+            color: #1a73e8;
+            border-bottom: 2px solid #1a73e8;
+            padding-bottom: 4px;
+        }
+
+        /* --- PAGE 1: HOME PAGE --- */
+        .hero {
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            color: white;
+            padding: 120px 10%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 35px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero .btn {
+            background-color: #ffffff;
+            color: #1a73e8;
+        }
+
+        .hero .btn:hover {
+            background-color: #f1f3f4;
+            color: #0d47a1;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .feature-icon {
+            font-size: 45px;
+            color: #1a73e8;
+            margin-bottom: 20px;
+        }
+
+        /* --- PAGE 2: ABOUT PAGE --- */
+        .about-split {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-placeholder-img {
+            flex: 1;
+            min-width: 300px;
+            height: 350px;
+            background-color: #e8eaed;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5f6368;
+            font-weight: 500;
+            border: 2px dashed #bdc1c6;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            background-color: #1a73e8;
+            color: white;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+
+        /* --- PAGE 3: SERVICES PAGE --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .price-card {
+            background: white;
+            border-radius: 8px;
+            padding: 40px 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .price-card.featured {
+            border-color: #1a73e8;
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #1a73e8;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .price {
+            font-size: 42px;
+            font-weight: 700;
+            color: #202124;
+            margin: 20px 0;
+        }
+
+        .price-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .price-features li {
+            margin-bottom: 12px;
+            color: #5f6368;
+        }
+
+        .price-features li::before {
+            content: "✓ ";
+            color: #1a73e8;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        /* --- PAGE 4: PORTFOLIO PAGE --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .portfolio-img-stub {
+            height: 200px;
+            background-color: #e8eaed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #70757a;
+            font-weight: 600;
+        }
+
+        .portfolio-info {
+            padding: 25px;
+        }
+
+        .portfolio-tag {
+            display: inline-block;
+            background-color: #e8f0fe;
+            color: #1a73e8;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* --- PAGE 5: CONTACT PAGE --- */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        @media (max-width: 850px) {
+            .contact-layout { grid-template-columns: 1fr; }
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #202124;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #1a73e8;
+        }
+
+        /* FAQ Accordion Styling */
+        .faq-item {
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            font-weight: 600;
+            color: #202124;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #ffffff;
+            user-select: none;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 20px;
+            color: #1a73e8;
+        }
+
+        .faq-item.open .faq-question::after {
+            content: '−';
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 20px;
+            color: #5f6368;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 200px;
+            padding: 0 20px 20px 20px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #202124;
+            color: #bdc1c6;
+            padding: 40px 10%;
+            text-align: center;
+            font-size: 14px;
+            margin-top: auto;
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            margin: 0 12px;
+            color: #bdc1c6;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* --- Mobile Responsiveness Updates --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 5%;
+            }
+            nav ul li {
+                margin: 0 10px;
+            }
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo" onclick="navigateTo('home')">Acme Nexus</div>
+        <nav>
+            <ul>
+                <li><a id="nav-home" class="active-link" onclick="navigateTo('home')">Home</a></li>
+                <li><a id="nav-about" onclick="navigateTo('about')">About</a></li>
+                <li><a id="nav-services" onclick="navigateTo('services')">Services</a></li>
+                <li><a id="nav-portfolio" onclick="navigateTo('portfolio')">Portfolio</a></li>
+                <li><a id="nav-contact" onclick="navigateTo('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ================= PAGE 1: HOME ================= -->
+    <main id="page-home" class="page-view active-page">
+        <section class="hero">
+            <h1>Engineered for Modern Enterprise Growth</h1>
+            <p>We blend world-class strategy, design, and technical infrastructure to launch your business scale operations into the future.</p>
+            <button class="btn" onclick="navigateTo('contact')">Get Started Today</button>
+        </section>
+
+        <section class="container">
+            <h2 class="section-title">Why Partner With Us?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Enterprise Security</h3>
+                    <p>Built-in protocols to ensure your organizational data remains safe, compliant, and rock-solid secure.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Rapid Deployment</h3>
+                    <p>Agile frameworks optimized to spin up strategies and assets in days, not operational quarters.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Predictable Scale</h3>
+                    <p>Data-driven forecasting designed to multiply conversions and systematically optimize output.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PAGE 2: ABOUT ================= -->
+    <main id="page-about" class="page-view">
+        <section class="container">
+            <h2 class="section-title">Our Story & Mission</h2>
+            <div class="about-split">
+                <div class="about-text">
+                    <h3 style="margin-bottom: 15px; color:#202124;">A Culture of Innovation</h3>
+                    <p style="margin-bottom: 15px;">Acme Nexus was founded with a singular driving vision: to strip away traditional corporate friction and replace it with transparent, effective execution.</p>
+                    <p style="margin-bottom: 15px;">We don't believe in boilerplate answers. Our consulting and design principles are entirely tailored around your workflow gaps to build sustainable systems.</p>
+                    <p>Whether you're looking to redefine market share or restructure internal tech networks, our cross-functional teams bring years of vetted field expertise to the table.</p>
+                </div>
+                <div class="about-placeholder-img">
+                    [ Executive Team Photo ]
+                </div>
+            </div>
+
+            <h2 class="section-title">Leadership Team</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">👩‍💼</div>
+                    <h4 style="color:#202124;">Sarah Jenkins</h4>
+                    <p style="color:#1a73e8; font-size:14px; margin-bottom:10px;">CEO & Co-Founder</p>
+                    <p style="font-size:14px; color:#5f6368;">Former operations strategist with 15 years in enterprise architecture.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">👨‍💻</div>
+                    <h4 style="color:#202124;">David Chen</h4>
+                    <p style="color:#1a73e8; font-size:14px; margin-bottom:10px;">Chief Technology Officer</p>
+                    <p style="font-size:14px; color:#5f6368;">System architect focusing heavily on clean code and robust scalability models.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">👩‍🎨</div>
+                    <h4 style="color:#202124;">Elena Rostova</h4>
+                    <p style="color:#1a73e8; font-size:14px; margin-bottom:10px;">VP of Creative Strategy</p>
+                    <p style="font-size:14px; color:#5f6368;">Overseeing brand visual languages, design UX layouts, and product UI.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PAGE 3: SERVICES ================= -->
+    <main id="page-services" class="page-view">
+        <section class="container">
+            <h2 class="section-title">Services & Transparent Packages</h2>
+            <p style="text-align: center; max-width: 600px; margin: -20px auto 40px; color: #5f6368;">We structure clear tiers to meet you at your current stage of growth. Choose the alignment program that serves your baseline roadmap best.</p>
+            
+            <div class="pricing-grid">
+                <!-- Tier 1 -->
+                <div class="price-card">
+                    <h3 style="color:#202124;">Growth Accelerator</h3>
+                    <p style="color:#5f6368; font-size: 14px;">Perfect for growing setups.</p>
+                    <div class="price">$2,499<span style="font-size:16px; font-weight:normal; color:#5f6368;">/mo</span></div>
+                    <ul class="price-features">
+                        <li>Standard Operational Audit</li>
+                        <li>Basic Software Restructuring</li>
+                        <li>Email Support (24hr response)</li>
+                        <li>Monthly Growth Analytics Report</li>
+                    </ul>
+                    <button class="btn" style="width:100%;" onclick="navigateTo('contact')">Choose Plan</button>
+                </div>
+
+                <!-- Tier 2 (Featured) -->
+                <div class="price-card featured">
+                    <div class="badge">Most Popular</div>
+                    <h3 style="color:#202124;">Scale Ecosystem</h3>
+                    <p style="color:#5f6368; font-size: 14px;">Complete architectural upgrade.</p>
+                    <div class="price">$4,999<span style="font-size:16px; font-weight:normal; color:#5f6368;">/mo</span></div>
+                    <ul class="price-features">
+                        <li>Deep-Dive Process Engineering</li>
+                        <li>Full Custom Digital Infrastructure</li>
+                        <li>Priority Slack & Phone Support</li>
+                        <li>Weekly Custom Data Dashboards</li>
+                        <li>Dedicated Account Strategist</li>
+                    </ul>
+                    <button class="btn" style="width:100%;" onclick="navigateTo('contact')">Choose Plan</button>
+                </div>
+
+                <!-- Tier 3 -->
+                <div class="price-card">
+                    <h3 style="color:#202124;">Enterprise Nexus</h3>
+                    <p style="color:#5f6368; font-size: 14px;">Total operational integration.</p>
+                    <div class="price">$9,999<span style="font-size:16px; font-weight:normal; color:#5f6368;">/mo</span></div>
+                    <ul class="price-features">
+                        <li>Continuous Dedicated Consultation</li>
+                        <li>Uncapped Custom Deployments</li>
+                        <li>24/7/365 On-Call Dev Coverage</li>
+                        <li>Comprehensive Legacy Overhauls</li>
+                        <li>Quarterly On-Site Team Workshops</li>
+                    </ul>
+                    <button class="btn" style="width:100%;" onclick="navigateTo('contact')">Contact for Custom Quote</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PAGE 4: PORTFOLIO ================= -->
+    <main id="page-portfolio" class="page-view">
+        <section class="container">
+            <h2 class="section-title">Case Studies & Past Deployments</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <div class="portfolio-img-stub">[ Project Alpha Mockup ]</div>
+                    <div class="portfolio-info">
+                        <span class="portfolio-tag">FinTech Integration</span>
+                        <h4 style="margin-bottom: 10px; color:#202124;">Vanguard Capital Ecosystem</h4>
+                        <p style="font-size:14px; color:#5f6368;">Rebuilt core transactional workflows for a prominent investment network, driving processing speed up by 34%.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-img-stub">[ Project Beta Mockup ]</div>
+                    <div class="portfolio-info">
+                        <span class="portfolio-tag">SaaS Infrastructure</span>
+                        <h4 style="margin-bottom: 10px; color:#202124;">LogiRoute Cloud Pipeline</h4>
+                        <p style="font-size:14px; color:#5f6368;">Architected a custom real-time asset dashboard to handle concurrent high-volume logistical shipments cleanly.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-img-stub">[ Project Gamma Mockup ]</div>
+                    <div class="portfolio-info">
+                        <span class="portfolio-tag">Data Strategy</span>
+                        <h4 style="margin-bottom: 10px; color:#202124;">MedCore Forecasting Core</h4>
+                        <p style="font-size:14px; color:#5f6368;">Constructed compliant predictive intelligence storage parameters to safely catalog clinical testing benchmarks.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PAGE 5: CONTACT ================= -->
+    <main id="page-contact" class="page-view">
+        <section class="container">
+            <h2 class="section-title">Let's Connect</h2>
+            <div class="contact-layout">
+                <!-- Left: Contact Form -->
+                <div>
+                    <form class="contact-form" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Work Email</label>
+                            <input type="email" id="email" required placeholder="john@company.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Project Description</label>
+                            <textarea id="message" rows="5" required placeholder="Tell us briefly about your milestones and operational bottlenecks..."></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Submit Inquiry</button>
+                    </form>
+                </div>
+
+                <!-- Right: FAQ Accordion & Details -->
+                <div>
+                    <h3 style="margin-bottom: 20px; color:#202124;">Frequently Asked Questions</h3>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">How long do audit setups typically take?</div>
+                        <div class="faq-answer">Initial pipeline audits roll out within the first 7 to 14 business days depending completely on the deep-dive accessibility variables your team makes available.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">Are there long-term contractual locking clauses?</div>
+                        <div class="faq-answer">Not at all. Growth Accelerator and Scale Ecosystem run on simple rolling month-to-month allocations. You can adapt or pause setups with standard 30-day structural warnings.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">Can you construct localized hybrid custom designs?</div>
+                        <div class="faq-answer">Yes, our Enterprise tier explicitly provides custom frameworks to merge newly developed APIs natively with localized internal storage architectures safely.</div>
+                    </div>
+
+                    <div style="margin-top: 40px; border-top: 1px solid #dadce0; padding-top: 20px;">
+                        <h4 style="color: #202124; margin-bottom: 5px;">Headquarters Address</h4>
+                        <p style="color:#5f6368; font-size: 14px;">100 Innovation Parkway, Suite 400, Tech District</p>
+                        <h4 style="color: #202124; margin-top: 15px; margin-bottom: 5px;">Operational Hours</h4>
+                        <p style="color:#5f6368; font-size: 14px;">Monday – Friday: 8:00 AM – 6:00 PM EST</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Component -->
+    <footer>
+        <div class="footer-links">
+            <a onclick="navigateTo('home')">Home</a> | 
+            <a onclick="navigateTo('about')">About</a> | 
+            <a onclick="navigateTo('services')">Services</a> | 
+            <a onclick="navigateTo('portfolio')">Portfolio</a> | 
+            <a onclick="navigateTo('contact')">Contact</a>
+        </div>
+        <p style="margin-bottom: 8px;">Inquiries: infrastructure@acmenexus.com | Office Line: (555) 019-2834</p>
+        <p>&copy; 2026 Acme Nexus Inc. All systems functional.</p>
+    </footer>
+
+    <!-- Tab Logic Controls -->
+    <script>
+        function navigateTo(pageId) {
+            // 1. Hide all pages by removing the active-page utility tag
+            const pages = document.querySelectorAll('.page-view');
+            pages.forEach(page => page.classList.remove('active-page'));
+
+            // 2. Clear all navigation visual links 
+            const links = document.querySelectorAll('nav ul li a');
+            links.forEach(link => link.classList.remove('active-link'));
+
+            // 3. Mount targeted view node
+            const targetPage = document.getElementById('page-' + pageId);
+            if(targetPage) {
+                targetPage.classList.add('active-page');
+            }
+
+            // 4. Highlight current navigation tab 
+            const targetLink = document.getElementById('nav-' + pageId);
+            if(targetLink) {
+                targetLink.classList.add('active-link');
+            }
+
+            // 5. Instantly jump user screen viewport back up to header level
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            item.classList.toggle('open');
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            alert("Inquiry successfully logged! Our deployment architecture team will reach out to you within 24 business hours.");
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
